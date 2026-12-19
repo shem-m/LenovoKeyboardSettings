@@ -1,0 +1,223 @@
+[
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 48,
+        "G": 52,
+        "B": 59
+      }
+    ],
+    "Keys": [
+      1,
+      16,
+      17,
+      18,
+      19,
+      20,
+      161,
+      38,
+      39,
+      40,
+      41,
+      80,
+      81,
+      104,
+      123,
+      124,
+      144,
+      146,
+      167,
+      163,
+      165
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 69,
+        "G": 85,
+        "B": 95
+      }
+    ],
+    "Keys": [
+      2,
+      3,
+      4,
+      14,
+      15,
+      22,
+      23,
+      56,
+      64,
+      78,
+      85,
+      106,
+      127,
+      128,
+      157,
+      156,
+      159,
+      79,
+      121,
+      142
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 96,
+        "G": 114,
+        "B": 125
+      }
+    ],
+    "Keys": [
+      5,
+      6,
+      7,
+      11,
+      12,
+      13,
+      24,
+      25,
+      33,
+      34,
+      66,
+      77,
+      109,
+      119,
+      130,
+      141,
+      150,
+      151
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 101,
+        "G": 65,
+        "B": 91
+      }
+    ],
+    "Keys": [
+      8,
+      9,
+      10,
+      26,
+      32,
+      67,
+      76,
+      110,
+      95,
+      131,
+      118,
+      154,
+      155
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 145,
+        "G": 69,
+        "B": 86
+      }
+    ],
+    "Keys": [
+      27,
+      28,
+      31,
+      68,
+      75,
+      93,
+      111,
+      117,
+      152
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 184,
+        "G": 80,
+        "B": 74
+      }
+    ],
+    "Keys": [
+      29,
+      30,
+      69,
+      74,
+      88,
+      92,
+      112,
+      116
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 223,
+        "G": 96,
+        "B": 65
+      }
+    ],
+    "Keys": [
+      70,
+      73,
+      89,
+      91,
+      135,
+      136,
+      115
+    ]
+  },
+  {
+    "Type": "Always",
+    "Speed": "None",
+    "Direction": "None",
+    "ClockwiseDirection": "None",
+    "Colors": [
+      {
+        "R": 246,
+        "G": 128,
+        "B": 26
+      }
+    ],
+    "Keys": [
+      71,
+      72,
+      90,
+      113,
+      114
+    ]
+  }
+]

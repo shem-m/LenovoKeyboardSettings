@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Slim 7 · Keyboard lighting</title>
+  <style>
+    :root {
+      --bg: #0d0e12;
+      --surface: #15171d;
+      --surface-2: #1c1f27;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f3f4f8;
+      --muted: #9aa0ae;
+      --dim: #6f7687;
+      --accent: #f3a683;
+      --accent-ink: #1b1310;
+      --accent-soft: rgba(243, 166, 131, 0.14);
+      --glow-a: rgba(112, 146, 214, 0.18);
+      --glow-b: rgba(246, 128, 26, 0.14);
+    }
+
+    body[data-theme="green"] {
+      --accent: #c1ff5d;
+      --accent-ink: #121a09;
+      --accent-soft: rgba(193, 255, 93, 0.13);
+      --glow-a: rgba(74, 194, 78, 0.16);
+      --glow-b: rgba(255, 175, 0, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(900px 420px at 18% -5%, var(--glow-a), transparent 65%),
+        radial-gradient(760px 380px at 85% 0%, var(--glow-b), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+      transition: background 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: clamp(20px, 3.2vw, 40px) clamp(16px, 3vw, 32px) 48px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: color 0.25s ease;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 650;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 500 13.5px/1.3 "Segoe UI", system-ui, sans-serif;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .segmented button:hover {
+      color: var(--text);
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: 500 13px/1.3 "Segoe UI", system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .stage {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.005)), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+
+    .preview-wrap {
+      position: relative;
+      padding: clamp(12px, 2vw, 22px);
+      background:
+        radial-gradient(70% 80% at 50% 50%, var(--accent-soft), transparent 72%),
+        #111217;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #keyboard {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1040 / 474;
+      object-fit: contain;
+      border-radius: 12px;
+      transition: opacity 0.16s ease;
+    }
+
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+    }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .group-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    #description {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    #download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font: 650 14px/1.2 "Segoe UI", system-ui, sans-serif;
+      padding: 11px 20px;
+      border-radius: 11px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    #download:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    #download:active {
+      transform: translateY(0);
+    }
+
+    .picker {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2px 10px;
+    }
+
+    .group-title {
+      font-size: 12px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .group-count {
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .card[aria-current="true"] {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft), 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .swatch {
+      height: 5px;
+      border-radius: 999px;
+      width: 100%;
+      opacity: 0.92;
+    }
+
+    .card-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .card-tag {
+      font-size: 11.5px;
+      color: var(--dim);
+      line-height: 1.2;
+    }
+
+    .card[aria-current="true"] .card-tag {
+      color: var(--muted);
+    }
+
+    .bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding: 0 4px;
+    }
+
+    #note, .hint {
+      margin: 0;
+      font-size: 13px;
+      color: var(--dim);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      font: 600 11.5px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    @media (max-width: 820px) {
+      .picker { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { gap: 12px; }
+      .stage-footer { padding: 14px 16px; }
+      .actions, #download { width: 100%; }
+      .cards { grid-template-columns: 1fr; }
+      .hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <span class="eyebrow">Lenovo Legion · Slim 7</span>
+        <h1>Keyboard lighting</h1>
+      </div>
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Preview mode">
+          <button id="backlit" type="button" aria-pressed="true">Simulated lighting</button>
+          <button id="rgb" type="button" aria-pressed="false">Profile RGB</button>
+        </div>
+        <button id="language" class="ghost-btn" type="button">Русский</button>
+        <a id="repo" class="ghost-btn" href="https://github.com/shem-m/LenovoKeyboardSettings" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </header>
+
+    <section class="stage" aria-live="polite">
+      <div class="preview-wrap">
+        <img id="keyboard" alt="">
+      </div>
+      <div class="stage-footer">
+        <div class="meta">
+          <div class="title-row">
+            <h2 id="profile-name"></h2>
+            <span id="group-pill" class="group-pill"></span>
+          </div>
+          <p id="description"></p>
+        </div>
+        <div class="actions">
+          <a id="download" download>Download JSON</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="picker" aria-label="Profiles"></nav>
+
+    <div class="bottom-bar">
+      <p id="note"></p>
+      <p class="hint" id="hint"></p>
+    </div>
+
+    <noscript>Enable JavaScript to switch profiles or open the README for individual downloads.</noscript>
+  </main>
+
+  <script>
+    const groups = [
+      {
+        id: 'moonset',
+        theme: 'moonset',
+        name: 'Moonset Ash',
+        profiles: [
+          {
+            slug: 'moonset-ash',
+            short: 'Base',
+            name: 'Moonset Ash',
+            tagEn: 'WASD & Space accents',
+            tagRu: 'Акцент WASD и пробел',
+            file: 'KeyboardSettingsMoonsetAsh.json',
+            swatch: 'linear-gradient(90deg, #30343B 0%, #60727D 65%, #F6801A 100%)',
+            en: 'Smoky blue with peach accents on WASD and Space.',
+            ru: 'Дымчато-синий фон, персиковые WASD и пробел.'
+          },
+          {
+            slug: 'sunset-right',
+            short: 'Sunset Right',
+            name: 'Sunset Right',
+            tagEn: 'Diagonal gradient',
+            tagRu: 'Диагональный градиент',
+            file: 'KeyboardSettingsMoonsetAsh-01-SunsetRight.json',
+            swatch: 'linear-gradient(90deg, #30343B 0%, #60727D 35%, #914556 62%, #F6801A 100%)',
+            en: 'A diagonal fade from slate blue to a warm numpad.',
+            ru: 'Диагональный переход от серо-синего к оранжевому на цифровом блоке.'
+          },
+          {
+            slug: 'warm-center',
+            short: 'Warm Center',
+            name: 'Warm Center',
+            tagEn: 'Radial center glow',
+            tagRu: 'Свечение из центра',
+            file: 'KeyboardSettingsMoonsetAsh-02-WarmCenter.json',
+            swatch: 'linear-gradient(90deg, #30343B 0%, #914556 32%, #F6801A 50%, #914556 68%, #30343B 100%)',
+            en: 'A peach glow around G and H fades to blue at the edges.',
+            ru: 'Персиковое свечение вокруг G и H переходит в синий по краям.'
+          },
+          {
+            slug: 'wave',
+            short: 'Wave',
+            name: 'Wave',
+            tagEn: 'Diagonal ribbon',
+            tagRu: 'Волна по диагонали',
+            file: 'KeyboardSettingsMoonsetAsh-03-Wave.json',
+            swatch: 'linear-gradient(90deg, #45555F 0%, #DF6041 42%, #F6801A 58%, #30343B 100%)',
+            en: 'A ribbon of coral and peach crosses the blue keys.',
+            ru: 'Кораллово-персиковая волна на синем фоне.'
+          }
+        ]
+      },
+      {
+        id: 'green',
+        theme: 'green',
+        name: 'Green & Orange',
+        profiles: [
+          {
+            slug: 'green-orange',
+            short: 'Base',
+            name: 'Green & Orange',
+            tagEn: 'Ten orange highlights',
+            tagRu: '10 оранжевых акцентов',
+            file: 'KeyboardSettingsGreenOrange.json',
+            swatch: 'linear-gradient(90deg, #C1FF5D 0%, #C1FF5D 70%, #FFAF00 100%)',
+            en: 'Lime green with ten orange highlights.',
+            ru: 'Лаймовая подсветка с десятью оранжевыми акцентами.'
+          },
+          {
+            slug: 'green-orange-sunset-right',
+            short: 'Sunset Right',
+            name: 'Green & Orange · Sunset Right',
+            tagEn: 'Diagonal gradient',
+            tagRu: 'Диагональный градиент',
+            file: 'KeyboardSettingsGreenOrange-01-SunsetRight.json',
+            swatch: 'linear-gradient(90deg, #249E48 0%, #C1FF5D 45%, #F8D41C 72%, #FF7600 100%)',
+            en: 'A diagonal fade from emerald and lime to an orange numpad.',
+            ru: 'Диагональный переход от изумрудно-зелёного и лайма к оранжевому на цифровом блоке.'
+          },
+          {
+            slug: 'green-orange-warm-center',
+            short: 'Warm Center',
+            name: 'Green & Orange · Warm Center',
+            tagEn: 'Radial center glow',
+            tagRu: 'Свечение из центра',
+            file: 'KeyboardSettingsGreenOrange-02-WarmCenter.json',
+            swatch: 'linear-gradient(90deg, #249E48 0%, #C1FF5D 28%, #FF7600 50%, #C1FF5D 72%, #249E48 100%)',
+            en: 'An orange glow around G and H fades through lime to emerald at the edges.',
+            ru: 'Оранжевое свечение вокруг G и H через лайм переходит в изумрудный по краям.'
+          },
+          {
+            slug: 'green-orange-wave',
+            short: 'Wave',
+            name: 'Green & Orange · Wave',
+            tagEn: 'Diagonal ribbon',
+            tagRu: 'Волна по диагонали',
+            file: 'KeyboardSettingsGreenOrange-03-Wave.json',
+            swatch: 'linear-gradient(90deg, #249E48 0%, #E4F03E 38%, #FF7600 56%, #4AC24E 100%)',
+            en: 'A warm gold and orange wave crosses the green keys.',
+            ru: 'Золотисто-оранжевая волна на зелёном фоне.'
+          }
+        ]
+      }
+    ];
+
+    const profiles = groups.flatMap(g => g.profiles.map(p => ({ ...p, group: g })));
+    const picker = document.querySelector('.picker');
+    const keyboard = document.querySelector('#keyboard');
+    const download = document.querySelector('#download');
+    const language = document.querySelector('#language');
+    const backlit = document.querySelector('#backlit');
+    const rgb = document.querySelector('#rgb');
+    let ru = navigator.language.startsWith('ru');
+    let showRGB = false;
+
+    const cardRefs = new Map();
+
+    for (const group of groups) {
+      const box = document.createElement('div');
+      box.className = 'group';
+
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      head.innerHTML = `<span class="group-title">${group.name}</span><span class="group-count">${group.profiles.length}</span>`;
+      box.append(head);
+
+      const cards = document.createElement('div');
+      cards.className = 'cards';
+
+      for (const profile of group.profiles) {
+        const link = document.createElement('a');
+        link.className = 'card';
+        link.href = '#' + profile.slug;
+        link.innerHTML = `<span class="swatch" style="background:${profile.swatch}"></span><span class="card-name">${profile.short}</span><span class="card-tag"></span>`;
+        cards.append(link);
+        cardRefs.set(profile.slug, { link, tag: link.querySelector('.card-tag'), profile });
+      }
+
+      box.append(cards);
+      picker.append(box);
+    }
+
+    function getCurrent() {
+      return profiles.find(p => p.slug === location.hash.slice(1)) || profiles[0];
+    }
+
+    function render() {
+      const current = getCurrent();
+      document.documentElement.lang = ru ? 'ru' : 'en';
+      document.body.dataset.theme = current.group.theme;
+      language.textContent = ru ? 'EN' : 'RU';
+      language.setAttribute('aria-label', ru ? 'Switch to English' : 'Переключить на русский');
+      document.querySelector('h1').textContent = ru ? 'Подсветка клавиатуры' : 'Keyboard lighting';
+      picker.setAttribute('aria-label', ru ? 'Профили' : 'Profiles');
+
+      for (const [slug, ref] of cardRefs) {
+        ref.tag.textContent = ru ? ref.profile.tagRu : ref.profile.tagEn;
+        if (slug === current.slug) ref.link.setAttribute('aria-current', 'true');
+        else ref.link.removeAttribute('aria-current');
+      }
+
+      backlit.textContent = ru ? 'Свечение' : 'Simulated lighting';
+      rgb.textContent = ru ? 'RGB из файла' : 'Profile RGB';
+      backlit.setAttribute('aria-pressed', String(!showRGB));
+      rgb.setAttribute('aria-pressed', String(showRGB));
+
+      keyboard.src = 'previews/' + (showRGB ? '' : 'backlit/') + current.slug + '.svg';
+      keyboard.alt = current.name + ' · ' + (showRGB ? rgb : backlit).textContent;
+
+      document.querySelector('#profile-name').textContent = current.short === 'Base' ? current.name : current.short;
+      document.querySelector('#group-pill').textContent = current.group.name;
+      document.querySelector('#description').textContent = ru ? current.ru : current.en;
+
+      download.href = current.file;
+      download.download = current.file;
+      download.textContent = ru ? '↓ Скачать JSON' : '↓ Download JSON';
+
+      document.querySelector('#note').textContent = ru
+        ? 'Оттенки в режиме «Свечение» приблизительные. Режим «RGB из файла» показывает точные цвета профиля.'
+        : 'Simulated lighting colors are approximate. Profile RGB shows the exact colors stored in each file.';
+      document.querySelector('#hint').innerHTML = ru
+        ? 'Навигация: <kbd>←</kbd> <kbd>→</kbd> · режим: <kbd>R</kbd>'
+        : 'Switch: <kbd>←</kbd> <kbd>→</kbd> · mode: <kbd>R</kbd>';
+    }
+
+    language.onclick = () => { ru = !ru; render(); };
+    backlit.onclick = () => { showRGB = false; render(); };
+    rgb.onclick = () => { showRGB = true; render(); };
+    window.addEventListener('hashchange', render);
+    window.addEventListener('keydown', e => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const idx = profiles.findIndex(p => p.slug === getCurrent().slug);
+        const next = (idx + (e.key === 'ArrowRight' ? 1 : -1) + profiles.length) % profiles.length;
+        location.hash = '#' + profiles[next].slug;
+      } else if (e.key === 'r' || e.key === 'R' || e.key === 'к' || e.key === 'К') {
+        showRGB = !showRGB;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
